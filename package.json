@@ -1,0 +1,39 @@
+{
+  "name": "sku-od-convocation-portal",
+  "version": "1.0.0",
+  "description": "Sri Krishnadevaraya University Original Degree (OD) / Convocation Certificate Application Portal",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:migrate": "node database/migrate.js",
+    "db:import-excel": "node database/seeds/import_excel.js",
+    "db:import-excel:dry": "node database/seeds/import_excel.js --dry-run",
+    "db:seed-admin": "node database/seeds/seed_admin.js",
+    "db:setup": "npm run db:migrate && npm run db:import-excel && npm run db:seed-admin",
+    "test:unit": "node tests/unit_security_test.js",
+    "test:seed-15k": "node tests/seed_15k_benchmark.js",
+    "test:api": "node tests/integration_test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.5",
+    "nodemailer": "^6.10.0",
+    "pdfkit": "^0.16.0",
+    "razorpay": "^2.9.6",
+    "validator": "^13.12.0"
+  }
+}

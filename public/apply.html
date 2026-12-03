@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Original Degree — SKU Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="sku-header py-3">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="/assets/sku-emblem.jpg" alt="SKU Emblem" class="sku-emblem-sm" />
+        <div>
+          <h1 class="h5 sku-title">SRI KRISHNADEVARAYA UNIVERSITY</h1>
+          <p class="sku-subtitle">Original Degree (OD) / Convocation Certificate Application</p>
+        </div>
+      </div>
+      <a href="/student-dashboard.html" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+      </a>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <!-- Workflow Stepper -->
+    <div class="sku-stepper">
+      <div class="sku-step active" id="stepInd1">1. Course &amp; Fee</div>
+      <div class="sku-step" id="stepInd2">2. Student Details &amp; Photo</div>
+      <div class="sku-step" id="stepInd3">3. Preview &amp; Confirm</div>
+      <div class="sku-step" id="stepInd4">4. Payment &amp; PDF</div>
+    </div>
+
+    <div id="formAlert"></div>
+
+    <!-- Application ID Banner (shown after first save) -->
+    <div id="appIdBanner" class="alert alert-primary d-none d-flex flex-wrap justify-content-between align-items-center">
+      <div>
+        <strong>Application ID:</strong> <span id="displayAppId" class="fs-6 fw-bold"></span>
+        <span class="ms-3" id="displayAppStatus"></span>
+      </div>
+      <div class="small text-muted">You may edit details until payment is completed.</div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- FORM CONTAINER (Hidden during Preview / Post-Payment Success)    -->
+    <!-- ================================================================ -->
+    <form id="odApplicationForm" novalidate>
+      <!-- SECTION 1: FIRST FOUR MANDATORY FIELDS & AUTOMATIC FEE CALCULATION -->
+      <div class="sku-card mb-4">
+        <div class="card-header sku-card-header py-3 px-4">
+          <i class="bi bi-calculator me-2"></i>Step 1: Mode of Study, Course &amp; Passing Details (Automatic OD Fee Calculation)
+        </div>
+        <div class="p-4">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label for="MODE_OF_STUDY" class="form-label fw-semibold">1. Mode of Study *</label>
+              <select class="form-select" id="MODE_OF_STUDY" name="MODE_OF_STUDY" required>
+                <option value="">-- Select Mode --</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="COURSE" class="form-label fw-semibold">2. Course *</label>
+              <select class="form-select" id="COURSE" name="COURSE" required disabled>
+                <option value="">-- Select Mode First --</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="MONTH_PASS" class="form-label fw-semibold">3. Month of Passing *</label>
+              <select class="form-select" id="MONTH_PASS" name="MONTH_PASS" required>
+                <option value="">-- Select Month --</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="YEAR_PASS" class="form-label fw-semibold">4. Year of Passing *</label>
+              <select class="form-select" id="YEAR_PASS" name="YEAR_PASS" required>
+                <option value="">-- Select Year --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Automatic Fee Display Area -->
+          <div id="feeResultBox" class="mt-4 d-none"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: REMAINING STUDENT PERSONAL & ACADEMIC DETAILS (Shown once fee is valid) -->
+      <div id="remainingDetailsSection" class="d-none">
+        <div class="sku-card mb-4">
+          <div class="card-header sku-card-header py-3 px-4">
+            <i class="bi bi-person-vcard me-2"></i>Step 2: Candidate Personal Details
+          </div>
+          <div class="p-4">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="student_htno" class="form-label fw-semibold">Student Hall Ticket Number *</label>
+                <input type="text" class="form-control text-uppercase" id="student_htno" name="student_htno" required maxlength="50" />
+              </div>
+              <div class="col-md-4">
+                <label for="NAME" class="form-label fw-semibold">Student Full Name *</label>
+                <input type="text" class="form-control" id="NAME" name="NAME" required maxlength="150" />
+              </div>
+              <div class="col-md-4">
+                <label for="FATHER_NAME" class="form-label fw-semibold">Father's Name *</label>
+                <input type="text" class="form-control" id="FATHER_NAME" name="FATHER_NAME" required maxlength="150" />
+              </div>
+
+              <div class="col-md-3">
+                <label for="GENDER" class="form-label fw-semibold">Gender *</label>
+                <select class="form-select" id="GENDER" name="GENDER" required>
+                  <option value="">-- Select --</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="DOB" class="form-label fw-semibold">Date of Birth *</label>
+                <input type="date" class="form-control" id="DOB" name="DOB" required />
+              </div>
+              <div class="col-md-3">
+                <label for="CATEGORY" class="form-label fw-semibold">Category *</label>
+                <select class="form-select" id="CATEGORY" name="CATEGORY" required>
+                  <option value="">-- Select --</option>
+                  <option value="OC">OC</option>
+                  <option value="BC-A">BC-A</option>
+                  <option value="BC-B">BC-B</option>
+                  <option value="BC-C">BC-C</option>
+                  <option value="BC-D">BC-D</option>
+                  <option value="BC-E">BC-E</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                  <option value="EWS">EWS</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="STUDENT_AADHAR" class="form-label fw-semibold">
+                  Aadhaar Number <span id="aadhaarReqMark" class="text-danger d-none">*</span>
+                </label>
+                <input type="text" class="form-control" id="STUDENT_AADHAR" name="STUDENT_AADHAR" maxlength="12" placeholder="12-digit Aadhaar (optional)" />
+              </div>
+
+              <div class="col-md-4">
+                <label for="MOBILE" class="form-label fw-semibold">Mobile Number *</label>
+                <input type="tel" class="form-control" id="MOBILE" name="MOBILE" maxlength="10" pattern="[6-9][0-9]{9}" required />
+              </div>
+              <div class="col-md-4">
+                <label for="MAILID" class="form-label fw-semibold">Email Address *</label>
+                <input type="email" class="form-control" id="MAILID" name="MAILID" required maxlength="150" />
+              </div>
+              <div class="col-md-4">
+                <label for="COLLEGE" class="form-label fw-semibold">College Studied *</label>
+                <input type="text" class="form-control" id="COLLEGE" name="COLLEGE" required maxlength="200" />
+              </div>
+
+              <div class="col-12">
+                <label for="POSTAL_ADDRESS" class="form-label fw-semibold">Complete Postal Address (for OD Certificate Dispatch) *</label>
+                <textarea class="form-control" id="POSTAL_ADDRESS" name="POSTAL_ADDRESS" rows="2" required maxlength="1000" placeholder="Door No, Street, Village/Town, District, State, PIN Code"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACADEMIC DETAILS -->
+        <div class="sku-card mb-4">
+          <div class="card-header sku-card-header py-3 px-4">
+            <i class="bi bi-book me-2"></i>Academic &amp; Part-wise Passing Details
+          </div>
+          <div class="p-4">
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label for="GROUPNAME" class="form-label fw-semibold">Group / Specialization Name <span id="groupReqMark" class="text-danger d-none">*</span></label>
+                <input type="text" class="form-control" id="GROUPNAME" name="GROUPNAME" maxlength="150" placeholder="e.g. B.Sc (MPCS), M.Sc Physics" />
+              </div>
+              <div class="col-md-4">
+                <label for="SECOND_LANGUAGE" class="form-label fw-semibold">Second Language</label>
+                <input type="text" class="form-control" id="SECOND_LANGUAGE" name="SECOND_LANGUAGE" maxlength="100" placeholder="e.g. Telugu / Hindi / Sanskrit" />
+              </div>
+              <div class="col-md-4">
+                <label for="MEDIUM" class="form-label fw-semibold">Medium of Instruction</label>
+                <select class="form-select" id="MEDIUM" name="MEDIUM">
+                  <option value="">-- Select Medium --</option>
+                  <option value="English">English</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Urdu">Urdu</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 14%">Part</th>
+                    <th>Class / Division</th>
+                    <th>Month of Passing</th>
+                    <th>Year of Passing</th>
+                    <th>Grade / Percentage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">Part I *</td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART1_CLASS" name="PART1_CLASS" placeholder="e.g. First Class" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART1_MONTH" name="PART1_MONTH" placeholder="e.g. April" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART1_YEAR" name="PART1_YEAR" placeholder="e.g. 2022" maxlength="10" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART1_GRADE" name="PART1_GRADE" placeholder="e.g. A / 75%" maxlength="30" /></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Part II <span class="ug-req text-danger d-none">*</span></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART2_CLASS" name="PART2_CLASS" placeholder="Class" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART2_MONTH" name="PART2_MONTH" placeholder="Month" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART2_YEAR" name="PART2_YEAR" placeholder="Year" maxlength="10" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART2_GRADE" name="PART2_GRADE" placeholder="Grade" maxlength="30" /></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Part III <span class="ug-req text-danger d-none">*</span></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART3_CLASS" name="PART3_CLASS" placeholder="Class" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART3_MONTH" name="PART3_MONTH" placeholder="Month" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART3_YEAR" name="PART3_YEAR" placeholder="Year" maxlength="10" /></td>
+                    <td><input type="text" class="form-control form-control-sm" id="PART3_GRADE" name="PART3_GRADE" placeholder="Grade" maxlength="30" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="form-text mb-3">
+              Part I is required for all courses. Part II &amp; Part III are required for UG courses and optional for PG/B.Tech/B.Ed/M.Phil/Ph.D as applicable.
+            </div>
+
+            <!-- PHOTOGRAPH & OPTIONAL SIGNATURE -->
+            <div class="row g-4 mt-2 align-items-center">
+              <div class="col-md-6">
+                <label for="photoInput" class="form-label fw-semibold">Student Passport Photograph (JPG/PNG, max 500 KB) *</label>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <div class="photo-preview-box" id="photoPreviewBox">
+                    <span class="text-muted small text-center px-2">Photo Preview</span>
+                  </div>
+                  <div class="flex-grow-1">
+                    <input type="file" class="form-control mb-2" id="photoInput" accept="image/jpeg,image/png" />
+                    <div class="small text-muted">Recent color passport-size photograph. You can replace it anytime before payment.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 d-none" id="signatureUploadWrapper">
+                <label for="signatureInput" class="form-label fw-semibold">Student Signature (JPG/PNG, max 500 KB) *</label>
+                <input type="file" class="form-control mb-2" id="signatureInput" accept="image/jpeg,image/png" />
+                <div class="small text-muted">Upload clear signature on white background.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="d-flex flex-wrap justify-content-end gap-2 mb-5">
+          <button type="button" id="saveDraftBtn" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-save me-1"></i>Save Draft
+          </button>
+          <button type="button" id="previewAppBtn" class="btn btn-sku px-4 fw-semibold">
+            <i class="bi bi-eye me-1"></i>Save &amp; Preview Application
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- ================================================================ -->
+    <!-- STEP 3: PREVIEW APPLICATION PANEL                                -->
+    <!-- ================================================================ -->
+    <div id="previewPanel" class="d-none">
+      <div class="sku-card mb-4">
+        <div class="card-header sku-card-header py-3 px-4 d-flex justify-content-between align-items-center">
+          <span><i class="bi bi-file-earmark-check me-2"></i>Application Preview — Verify All Details Before Payment</span>
+          <span class="badge bg-warning text-dark">Not Yet Locked</span>
+        </div>
+        <div class="p-4" id="previewContent"></div>
+        <div class="card-footer bg-light py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <button type="button" id="editDetailsBtn" class="btn btn-outline-primary">
+            <i class="bi bi-pencil-square me-1"></i>Edit Details
+          </button>
+          <div class="d-flex gap-2">
+            <button type="button" id="proceedPaymentBtn" class="btn btn-success btn-lg fw-semibold">
+              <i class="bi bi-credit-card-2-front me-1"></i>Proceed to Razorpay Payment (<span id="payBtnAmount"></span>)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- STEP 4: PAYMENT SUCCESS & LOCKED APPLICATION CONFIRMATION        -->
+    <!-- ================================================================ -->
+    <div id="paymentSuccessPanel" class="d-none">
+      <div class="sku-card p-5 text-center">
+        <div class="display-4 text-success mb-3"><i class="bi bi-check-circle-fill"></i></div>
+        <h2 class="h4 fw-bold text-success mb-2">Payment Verified &amp; Application Locked!</h2>
+        <p class="text-muted mb-4">
+          Your Original Degree application <strong id="successAppId"></strong> has been successfully paid and locked.
+          You can download your official A4 Application PDF now or anytime from your Student Dashboard.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a id="downloadPdfBtn" href="#" class="btn btn-success btn-lg fw-semibold">
+            <i class="bi bi-file-earmark-pdf-fill me-2"></i>DOWNLOAD APPLICATION PDF
+          </a>
+          <a href="/student-dashboard.html" class="btn btn-outline-primary btn-lg">
+            Go to Student Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sku-footer py-3 mt-auto">
+    <div class="container text-center">
+      &copy; 2026 Sri Krishnadevaraya University, Ananthapuramu, Andhra Pradesh.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/application-form.js"></script>
+</body>
+</html>

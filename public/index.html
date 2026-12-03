@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Krishnadevaraya University — Original Degree (OD) Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="sku-header py-3">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="/assets/sku-emblem.jpg" alt="SKU Official Emblem" class="sku-emblem" />
+        <div>
+          <h1 class="h4 sku-title">SRI KRISHNADEVARAYA UNIVERSITY</h1>
+          <p class="sku-subtitle">Ananthapuramu – 515003, Andhra Pradesh, India</p>
+          <span class="sku-badge-portal mt-1 d-inline-block">ORIGINAL DEGREE (OD) / CONVOCATION PORTAL</span>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="/register.html" class="btn btn-outline-light btn-sm"><i class="bi bi-person-plus me-1"></i>Student Register</a>
+        <a href="/admin-login.html" class="btn btn-warning btn-sm fw-semibold text-dark"><i class="bi bi-shield-lock me-1"></i>University Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-7">
+        <div class="sku-card p-4 h-100">
+          <h2 class="h5 fw-bold text-primary mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Original Degree (OD) Online Application Instructions</h2>
+          <p class="text-muted">
+            Students who have completed their Regular or Distance degree programmes from Sri Krishnadevaraya University can apply online for their Original Degree / Convocation Certificate through this official portal.
+          </p>
+          <ol class="list-group list-group-numbered list-group-flush mb-4">
+            <li class="list-group-item px-0"><strong>Register &amp; Login:</strong> Create your unique Student Login ID using your Name, Date of Birth, Mobile Number, and Email.</li>
+            <li class="list-group-item px-0"><strong>Select Mode, Course &amp; Passing Details:</strong> Choose Mode of Study, Course, Month and Year of Passing to automatically calculate the applicable University OD Fee.</li>
+            <li class="list-group-item px-0"><strong>Enter Details &amp; Upload Photograph:</strong> Fill personal &amp; academic details and upload a recent passport photograph (JPG/PNG, max 500 KB).</li>
+            <li class="list-group-item px-0"><strong>Preview &amp; Edit:</strong> Verify all entered details carefully. Edits are permitted until payment is completed.</li>
+            <li class="list-group-item px-0"><strong>Online Fee Payment (Razorpay):</strong> Pay securely via UPI, Debit/Credit Card, or Net Banking.</li>
+            <li class="list-group-item px-0"><strong>Application Lock &amp; PDF Download:</strong> Once payment is verified, your application is locked and your official A4 Application PDF is generated immediately.</li>
+          </ol>
+          <div class="alert alert-info mb-0 small">
+            <i class="bi bi-info-circle-fill me-1"></i>
+            <strong>Important:</strong> Keep your Hall Ticket Number, Part-wise Passing Details, and Passport Photograph ready before starting the application.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="sku-card h-100">
+          <div class="card-header sku-card-header py-3 px-4">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Student Login
+          </div>
+          <div class="p-4">
+            <div id="loginAlert"></div>
+            <form id="studentLoginForm" novalidate>
+              <div class="mb-3">
+                <label for="identifier" class="form-label fw-semibold">Student Login ID / Email / Mobile Number</label>
+                <input type="text" class="form-control" id="identifier" name="identifier" placeholder="e.g. SKU2026XXXXXX or email" required />
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required />
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/forgot-password.html" class="small text-decoration-none">Forgot Password?</a>
+                <a href="/register.html" class="small text-decoration-none fw-semibold">New Student? Register Here</a>
+              </div>
+              <button type="submit" id="loginBtn" class="btn btn-sku w-100 py-2 fw-semibold">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Login to Student Dashboard
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sku-footer py-3 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>&copy; 2026 Sri Krishnadevaraya University, Ananthapuramu, Andhra Pradesh. All rights reserved.</span>
+      <span>Examination Branch — Original Degree / Convocation Portal</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

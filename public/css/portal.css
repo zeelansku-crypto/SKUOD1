@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Sri Krishnadevaraya University — Original Degree (OD) Portal Stylesheet
+   ========================================================================== */
+:root {
+  --sku-navy: #1b365d;
+  --sku-navy-dark: #102440;
+  --sku-maroon: #7a1c1c;
+  --sku-gold: #d4a017;
+  --sku-bg: #f4f6fa;
+  --sku-border: #dce3ee;
+}
+
+body {
+  background-color: var(--sku-bg);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: #1f2937;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Official University Header Banner */
+.sku-header {
+  background: linear-gradient(135deg, var(--sku-navy-dark) 0%, var(--sku-navy) 100%);
+  color: #ffffff;
+  border-bottom: 4px solid var(--sku-gold);
+}
+
+.sku-emblem {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 3px;
+  border: 2px solid var(--sku-gold);
+}
+
+.sku-emblem-sm {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 2px;
+  border: 1.5px solid var(--sku-gold);
+}
+
+.sku-title {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 2px;
+}
+
+.sku-subtitle {
+  font-size: 0.88rem;
+  color: #dbe6f5;
+  margin-bottom: 0;
+}
+
+.sku-badge-portal {
+  background-color: var(--sku-maroon);
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Cards & Panels */
+.sku-card {
+  background: #ffffff;
+  border: 1px solid var(--sku-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(16, 36, 64, 0.05);
+}
+
+.sku-card-header {
+  background-color: var(--sku-navy);
+  color: #ffffff;
+  border-radius: 9px 9px 0 0 !important;
+  font-weight: 600;
+}
+
+.btn-sku {
+  background-color: var(--sku-navy);
+  border-color: var(--sku-navy);
+  color: #ffffff;
+}
+
+.btn-sku:hover,
+.btn-sku:focus {
+  background-color: var(--sku-navy-dark);
+  border-color: var(--sku-navy-dark);
+  color: #ffffff;
+}
+
+.btn-sku-maroon {
+  background-color: var(--sku-maroon);
+  border-color: var(--sku-maroon);
+  color: #ffffff;
+}
+
+.btn-sku-maroon:hover {
+  background-color: #5e1414;
+  border-color: #5e1414;
+  color: #ffffff;
+}
+
+/* Application Progress Stepper */
+.sku-stepper {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.sku-step {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: #e9eef6;
+  color: #4b5563;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid #d2dceb;
+}
+
+.sku-step.active {
+  background: var(--sku-navy);
+  color: #ffffff;
+  border-color: var(--sku-navy);
+}
+
+.sku-step.completed {
+  background: #e6f4ea;
+  color: #137333;
+  border-color: #b7dfc2;
+}
+
+/* Fee Highlight Box */
+.fee-banner {
+  background: linear-gradient(90deg, #edf4ff 0%, #f8fbff 100%);
+  border: 2px solid var(--sku-navy);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.fee-amount-lg {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--sku-maroon);
+}
+
+/* Photo Preview Box */
+.photo-preview-box {
+  width: 140px;
+  height: 170px;
+  border: 2px dashed #9fb3cc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f9fbfd;
+}
+
+.photo-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* KPI Stat Cards */
+.kpi-card {
+  border-left: 4px solid var(--sku-navy);
+  transition: transform 0.15s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+.kpi-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--sku-navy);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Admin Sidebar / Nav Pills */
+.admin-nav .nav-link {
+  color: var(--sku-navy);
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.admin-nav .nav-link.active {
+  background-color: var(--sku-navy);
+  color: #ffffff;
+}
+
+/* Footer */
+.sku-footer {
+  background-color: var(--sku-navy-dark);
+  color: #cbd5e1;
+  font-size: 0.84rem;
+  border-top: 3px solid var(--sku-gold);
+}

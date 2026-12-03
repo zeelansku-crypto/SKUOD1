@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Admin Login — SKU Original Degree Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/portal.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="sku-header py-3">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="/assets/sku-emblem.jpg" alt="SKU Emblem" class="sku-emblem" />
+        <div>
+          <h1 class="h4 sku-title">SRI KRISHNADEVARAYA UNIVERSITY</h1>
+          <p class="sku-subtitle">University Examination Branch — Administration Console</p>
+        </div>
+      </div>
+      <a href="/index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left me-1"></i>Student Portal</a>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-4 col-md-6">
+        <div class="sku-card">
+          <div class="card-header sku-card-header py-3 px-4">
+            <i class="bi bi-shield-lock-fill me-2"></i>Authorized University Admin Login
+          </div>
+          <div class="p-4">
+            <div id="adminLoginAlert"></div>
+            <form id="adminLoginForm" novalidate>
+              <div class="mb-3">
+                <label for="adminUsername" class="form-label fw-semibold">Admin Username or Email</label>
+                <input type="text" class="form-control" id="adminUsername" required autocomplete="username" />
+              </div>
+              <div class="mb-4">
+                <label for="adminPassword" class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control" id="adminPassword" required autocomplete="current-password" />
+              </div>
+              <button type="submit" id="adminLoginBtn" class="btn btn-sku w-100 py-2 fw-semibold">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Sign In as Administrator
+              </button>
+            </form>
+            <div class="mt-3 text-muted small text-center">
+              Restricted to the authorized Sri Krishnadevaraya University Administrator. All actions are audit-logged.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-auth.js"></script>
+</body>
+</html>
