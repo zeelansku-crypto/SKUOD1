@@ -135,6 +135,7 @@ async function createPaymentOrder(studentUserId, applicationId, confirmFeeChange
       'Razorpay API keys (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are not configured yet. Please add valid Razorpay Test or Live keys in Hostinger Environment Variables and redeploy.'
     );
     err.statusCode = 503;
+    err.expose = true;
     throw err;
   }
 
@@ -161,6 +162,7 @@ async function createPaymentOrder(studentUserId, applicationId, confirmFeeChange
       'Razorpay order creation failed';
     const err = new Error(`Razorpay Gateway Error: ${desc}. Please verify RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Hostinger Environment Variables.`);
     err.statusCode = 502;
+    err.expose = true;
     throw err;
   }
 

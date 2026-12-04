@@ -25,7 +25,7 @@ function errorHandler(err, req, res, _next) {
   return res.status(status).json({
     success: false,
     code: safeCode || undefined,
-    message: status < 500 || !isProd ? err.message : prodMessage
+    message: status < 500 || err.expose || !isProd ? err.message : prodMessage
   });
 }
 

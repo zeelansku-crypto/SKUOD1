@@ -13,9 +13,10 @@ function getRazorpayClient() {
 
   if (!keyId || !keySecret) {
     const err = new Error(
-      'Razorpay payment gateway is not configured on the server. Please contact University Administration.'
+      'Razorpay payment gateway is not configured on the server. Please add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Hostinger Environment Variables.'
     );
     err.statusCode = 503;
+    err.expose = true;
     throw err;
   }
 
