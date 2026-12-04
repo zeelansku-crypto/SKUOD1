@@ -17,9 +17,15 @@ function errorHandler(err, req, res, _next) {
     });
   }
 
+  const safeCode = err.code && /^[A-Z0-9_]+$/.test(String(err.code)) ? String(err.code) : null;
+  const prodMessage = safeCode
+    ? `An internal server error occurred (${safeCode}). Please check database/server configuration and try again.`
+    : 'An internal server error occurred. Please try again.';
+
   return res.status(status).json({
     success: false,
-    message: status < 500 || !isProd ? err.message : 'An internal server error occurred. Please try again.'
+    code: safeCode || undefined,
+    message: status < 500 || !isProd ? err.message : prodMessage
   });
 }
 
