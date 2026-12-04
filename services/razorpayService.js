@@ -127,20 +127,42 @@ async function createPaymentOrder(studentUserId, applicationId, confirmFeeChange
     return prep;
   }
 
+  // Validate Razorpay key format before calling Orders API
+  const keyId = String(process.env.RAZORPAY_KEY_ID || '').trim();
+  const keySecret = String(process.env.RAZORPAY_KEY_SECRET || '').trim();
+  if (!keyId.startsWith('rzp_') || !keySecret || keySecret.includes('YOUR_') || keySecret.includes('replace_with')) {
+    const err = new Error(
+      'Razorpay API keys (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are not configured yet. Please add valid Razorpay Test or Live keys in Hostinger Environment Variables and redeploy.'
+    );
+    err.statusCode = 503;
+    throw err;
+  }
+
   // Create Razorpay Order (amount in paise)
   const amountPaise = Math.round(prep.amountInr * 100);
-  const order = await razorpay.orders.create({
-    amount: amountPaise,
-    currency: 'INR',
-    receipt: prep.applicationId,
-    notes: {
-      application_id: prep.applicationId,
-      student_user_id: String(studentUserId),
-      mode_of_study: prep.mode,
-      course: prep.course,
-      year_pass: String(prep.yearPass)
-    }
-  });
+  let order;
+  try {
+    order = await razorpay.orders.create({
+      amount: amountPaise,
+      currency: 'INR',
+      receipt: prep.applicationId,
+      notes: {
+        application_id: prep.applicationId,
+        student_user_id: String(studentUserId),
+        mode_of_study: prep.mode,
+        course: prep.course,
+        year_pass: String(prep.yearPass)
+      }
+    });
+  } catch (rzpErr) {
+    const desc =
+      (rzpErr && rzpErr.error && rzpErr.error.description) ||
+      (rzpErr && rzpErr.message) ||
+      'Razorpay order creation failed';
+    const err = new Error(`Razorpay Gateway Error: ${desc}. Please verify RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Hostinger Environment Variables.`);
+    err.statusCode = 502;
+    throw err;
+  }
 
   // Persist order in application_payments and update student_applications
   await withTransaction(async (conn) => {
