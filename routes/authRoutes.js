@@ -287,7 +287,8 @@ router.post('/forgot-password', authLimiter, async (req, res, next) => {
       [email]
     );
 
-    // Always return generic message to avoid account enumeration
+    let emailDelivered = false;
+    // Always return generic message when SMTP is configured to avoid account enumeration
     if (rows.length > 0) {
       const otp = generateNumericOtp(6);
       const otpHash = sha256Hex(otp);
@@ -298,16 +299,91 @@ router.post('/forgot-password', authLimiter, async (req, res, next) => {
         [otpHash, rows[0].id]
       );
 
-      await sendEmail({
+      const mailRes = await sendEmail({
         to: rows[0].email,
         subject: 'SKU OD Portal — Password Reset OTP',
         text: `Dear ${rows[0].full_name},\n\nYour password reset OTP is: ${otp}\nThis OTP is valid for 15 minutes.\n\nIf you did not request this, please ignore this email.`
+      });
+      emailDelivered = Boolean(mailRes && mailRes.sent);
+    }
+
+    const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+    if (!smtpConfigured) {
+      return res.json({
+        success: true,
+        smtpConfigured: false,
+        emailSent: false,
+        message:
+          'OTP was generated, but Email (SMTP) is not configured on the server yet so the email could not be delivered. Please use the "Reset via Mobile & Date of Birth" tab below, or configure SMTP_HOST, SMTP_USER, and SMTP_PASS in Hostinger.'
       });
     }
 
     return res.json({
       success: true,
-      message: 'If an account with that email exists, a 6-digit password reset OTP has been sent.'
+      smtpConfigured: true,
+      emailSent: emailDelivered,
+      message: 'If an account with that email exists, a 6-digit password reset OTP has been sent to your email.'
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// POST /api/auth/reset-password-identity (3-factor fallback: Email + Mobile + DOB)
+router.post('/reset-password-identity', authLimiter, async (req, res, next) => {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const mobile = String(req.body.mobile || '').trim();
+    const dob = String(req.body.dob || '').trim();
+    const newPassword = String(req.body.newPassword || '');
+    const confirmPassword = String(req.body.confirmPassword || '');
+
+    if (!validator.isEmail(email)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid registered Email Address.' });
+    }
+    if (!isValidIndianMobile(mobile)) {
+      return res.status(400).json({ success: false, message: 'Please enter your registered 10-digit Mobile Number.' });
+    }
+    if (!dob || !validator.isDate(dob, { format: 'YYYY-MM-DD', strictMode: true })) {
+      return res.status(400).json({ success: false, message: 'Please enter your registered Date of Birth.' });
+    }
+    if (!isStrongPassword(newPassword)) {
+      return res.status(400).json({
+        success: false,
+        message: 'New password must be at least 8 characters and include at least one letter and one number.'
+      });
+    }
+    if (newPassword !== confirmPassword) {
+      return res.status(400).json({ success: false, message: 'New Password and Confirm Password do not match.' });
+    }
+
+    const [rows] = await pool.query(
+      `SELECT u.id
+       FROM student_users u
+       INNER JOIN student_profiles p ON p.student_user_id = u.id
+       WHERE LOWER(u.email) = ? AND u.mobile = ? AND p.dob = ?
+       LIMIT 1`,
+      [email, mobile, dob]
+    );
+
+    if (rows.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Verification failed. Email, Mobile Number, and Date of Birth do not match our records.'
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+    await pool.query(
+      `UPDATE student_users
+       SET password_hash = ?, reset_token_hash = NULL, reset_token_expires_at = NULL
+       WHERE id = ?`,
+      [passwordHash, rows[0].id]
+    );
+
+    return res.json({
+      success: true,
+      message: 'Identity verified and password reset successfully! Redirecting to Student Login...'
     });
   } catch (err) {
     return next(err);

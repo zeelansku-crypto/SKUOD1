@@ -6,6 +6,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('adminLoginForm');
   if (!form) return;
 
+  const toggleBtn = document.getElementById('toggleAdminPwd');
+  const pwdInput = document.getElementById('adminPassword');
+  if (toggleBtn && pwdInput) {
+    toggleBtn.addEventListener('click', () => {
+      const isPwd = pwdInput.type === 'password';
+      pwdInput.type = isPwd ? 'text' : 'password';
+      toggleBtn.innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+    });
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     showAlert('adminLoginAlert', '');

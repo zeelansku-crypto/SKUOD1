@@ -24,7 +24,7 @@ router.post('/login', authLimiter, async (req, res, next) => {
     const [rows] = await pool.query(
       `SELECT id, username, email, full_name, password_hash, role, is_active
        FROM admin_users
-       WHERE username = ? OR LOWER(email) = LOWER(?)
+       WHERE LOWER(username) = LOWER(?) OR LOWER(email) = LOWER(?)
        LIMIT 1`,
       [username, username]
     );

@@ -65,12 +65,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Forgot Password — 3-Factor Identity Verification (Email + Mobile + DOB)
+  const idResetForm = document.getElementById('identityResetForm');
+  if (idResetForm) {
+    idResetForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showAlert('forgotAlert', '');
+      const btn = document.getElementById('idResetBtn');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await apiRequest('/api/auth/reset-password-identity', {
+          method: 'POST',
+          body: {
+            email: document.getElementById('idResetEmail').value.trim(),
+            mobile: document.getElementById('idResetMobile').value.trim(),
+            dob: document.getElementById('idResetDob').value,
+            newPassword: document.getElementById('idNewPassword').value,
+            confirmPassword: document.getElementById('idConfirmNewPassword').value
+          }
+        });
+        showAlert('forgotAlert', res.message, 'success');
+        setTimeout(() => {
+          window.location.href = '/index.html';
+        }, 1500);
+      } catch (err) {
+        showAlert('forgotAlert', err.message, 'danger');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+
   // Forgot Password — Request OTP
   const reqOtpForm = document.getElementById('requestOtpForm');
   if (reqOtpForm) {
     reqOtpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       showAlert('forgotAlert', '');
+      const btn = document.getElementById('sendOtpBtn');
+      if (btn) btn.disabled = true;
       try {
         const email = document.getElementById('forgotEmail').value.trim();
         const res = await apiRequest('/api/auth/forgot-password', {
@@ -78,9 +111,11 @@ document.addEventListener('DOMContentLoaded', () => {
           body: { email }
         });
         document.getElementById('resetEmail').value = email;
-        showAlert('forgotAlert', res.message, 'info');
+        showAlert('forgotAlert', res.message, res.smtpConfigured === false ? 'warning' : 'info');
       } catch (err) {
         showAlert('forgotAlert', err.message, 'danger');
+      } finally {
+        if (btn) btn.disabled = false;
       }
     });
   }

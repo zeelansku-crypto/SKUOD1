@@ -38,7 +38,12 @@
               </div>
               <div class="mb-4">
                 <label for="adminPassword" class="form-label fw-semibold">Password</label>
-                <input type="password" class="form-control" id="adminPassword" required autocomplete="current-password" />
+                <div class="input-group">
+                  <input type="password" class="form-control" id="adminPassword" required autocomplete="current-password" />
+                  <button class="btn btn-outline-secondary" type="button" id="toggleAdminPwd" title="Show/Hide Password">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
               </div>
               <button type="submit" id="adminLoginBtn" class="btn btn-sku w-100 py-2 fw-semibold">
                 <i class="bi bi-box-arrow-in-right me-1"></i>Sign In as Administrator
